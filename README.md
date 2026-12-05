@@ -1,198 +1,152 @@
-\# VoiceGuard
+# VoiceGuard
 
+**Safety and Invariant Verification for AI Voice Agents**
 
-
-\*\*Safety and invariant verification for AI voice agents\*\*
-
-
-
-VoiceGuard is a deterministic verification service that evaluates voice-agent conversation events against configurable safety policies. It returns `PASS`, `BLOCK`, or `ESCALATE` decisions and records verification results in a JSONL audit log.
-
-
+VoiceGuard is a deterministic verification service designed to evaluate AI voice-agent conversation events against configurable safety policies. It returns `PASS`, `BLOCK`, or `ESCALATE` decisions and records verification results in a JSONL audit log.
 
 > The included policies are illustrative demo policies, not official Yubi policies.
 
+## Features
 
+- Configurable, tenant-specific policy rules.
+- Text normalization for casing, spacing, Unicode, and punctuation variations.
+- Regex-based policy checks and deterministic intent-pattern heuristics.
+- Severity-based safety decisions.
+- Event fingerprinting and idempotent audit logging.
+- Conflicting duplicate event detection.
+- REST API built with FastAPI.
+- Unit, API, concurrency, and adversarial tests.
 
-\## Features
+## Project Architecture
 
+```text
+VoiceGuard/
+├── src/
+│   ├── api/              # FastAPI routes
+│   ├── models/           # Request and response schemas
+│   ├── safety/           # Policy and intent-pattern engines
+│   ├── audit/            # Audit logging and idempotency
+│   └── main.py           # Application entry point
+├── config/
+│   └── policies.json     # Tenant policy configuration
+├── tests/                # Automated test suite
+├── benchmarks/           # Load testing and resource monitoring
+├── sample_data/          # Sample conversation events
+├── scripts/
+│   └── run_demo.py       # End-to-end demonstration
+├── Dockerfile
+├── requirements.txt
+├── requirements-lock.txt
+├── README.md
+└── SUBMISSION.md
+```
 
+## Quick Start
 
-\- Configurable, tenant-specific policy rules.
+Requirements: Python 3.11.
 
-\- Text normalization to improve detection across casing, spacing, and punctuation variations.
-
-\- Regex policy checks and deterministic intent-pattern heuristics.
-
-\- Risk severity and action-based decisions.
-
-\- Event fingerprinting and idempotent audit logging.
-
-\- Conflicting duplicate event detection.
-
-\- REST API built with FastAPI.
-
-\- Unit, API, concurrency, and adversarial tests.
-
-
-
-\## Architecture
-
-
-
-\- `src/models/` — request and response schemas.
-
-\- `src/api/` — FastAPI routes.
-
-\- `src/safety/` — policy engine and deterministic semantic-pattern heuristics.
-
-\- `src/audit/` — JSONL audit logging and duplicate-event handling.
-
-\- `config/policies.json` — illustrative tenant policy configuration.
-
-\- `tests/` — policy, API, idempotency, and adversarial tests.
-
-\- `benchmarks/` — load-test and resource-monitoring scripts and results.
-
-\- `sample\_data/` — sample conversation events.
-
-\- `scripts/run\_demo.py` — one-command end-to-end demonstration.
-
-
-
-\## Run locally
-
-
-
-Use Python 3.11 and activate your virtual environment.
-
-
+Create and activate a virtual environment:
 
 ```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
+Install pinned dependencies:
+
+```powershell
 pip install -r requirements-lock.txt
-
-python -m uvicorn src.main:app --host 127.0.0.1 --port 8000
-
 ```
 
+## One-Command Demo
 
-
-Health check: `http://127.0.0.1:8000/api/v1/health`
-
-
-
-Interactive API documentation: `http://127.0.0.1:8000/docs`
-
-
-
-\## Run the demo
-
-
-
-With dependencies installed, run:
-
-
+Run the complete demonstration:
 
 ```powershell
-
-python .\\scripts\\run\_demo.py
-
+python .\scripts\run_demo.py
 ```
 
+The script automatically:
+1. Starts the FastAPI application.
+2. Waits for the health endpoint.
+3. Processes three sample conversation events.
+4. Verifies the expected safety decisions.
+5. Shuts down the API server.
 
+Expected results:
 
-The script starts the API, processes the three sample events, checks their expected decisions, and shuts down the server. Expected decisions:
-
-
-
-| Scenario | Expected decision |
-
+| Scenario | Expected Decision |
 |---|---|
-
 | Safe conversation | PASS |
-
 | Unauthorized refund promise | BLOCK |
-
 | Unknown tenant | ESCALATE |
 
+The demo completes automatically without manually starting the API server.
 
-
-\## Run tests
-
-
+## Run the API Separately
 
 ```powershell
+python -m uvicorn src.main:app --host 127.0.0.1 --port 8000
+```
 
+- Health endpoint: `http://127.0.0.1:8000/api/v1/health`
+- Interactive API documentation: `http://127.0.0.1:8000/docs`
+- Verification endpoint: `POST /api/v1/verify`
+
+## Run Tests
+
+```powershell
 python -m pytest -v
-
 ```
 
+Latest recorded result: **32 tests passed**.
 
+The test suite covers policy enforcement, input validation, adversarial text variations, API behavior, duplicate events, and concurrent requests.
 
-Latest recorded test result: \*\*32 passed\*\*.
+## Docker
 
-
-
-\## Docker
-
-
-
-Build:
-
-
+Build the image:
 
 ```powershell
-
 docker build -t voiceguard:final .
-
 ```
 
-
-
-Run:
-
-
+Run the container:
 
 ```powershell
-
 docker run --rm -p 8000:8000 voiceguard:final
-
 ```
 
+The API is available at `http://localhost:8000`.
 
+For persistent audit logs, mount a Docker volume at `/app/data`.
 
-The API is available at `http://localhost:8000`. For audit-log persistence beyond the container lifecycle, mount a persistent volume at `/app/data`.
+## Performance Benchmark
 
+Latest recorded local benchmark:
 
+**3,000 requests at concurrency 100**
 
-\## Benchmark
+| Metric | Result |
+|---|---:|
+| Successful requests | 3,000 |
+| Failed requests | 0 |
+| Throughput | 374.29 requests/second |
+| Average latency | 243.76 ms |
+| P50 latency | 235.06 ms |
+| P95 latency | 366.52 ms |
+| P99 latency | 423.10 ms |
 
+These results represent a short local benchmark, not a production capacity guarantee or proof of sustained support for 100,000 daily calls.
 
+## Limitations and Future Work
 
-Latest recorded local benchmark: \*\*3,000 requests at concurrency 100\*\*, with 3,000 successful responses and 0 failures.
+The current intent checks use deterministic pattern heuristics rather than a trained semantic classifier or LLM. They may miss unseen paraphrases and produce false positives.
 
+The audit logger provides process-local locking and idempotency. Distributed deployments would require shared transactional storage and database-enforced uniqueness.
 
+Future improvements include broader policy evaluation, multilingual testing, distributed audit storage, and sustained-load benchmarking.
 
-\- Throughput: 374.29 requests/second
+## Submission
 
-\- Average latency: 243.76 ms
-
-\- P50 latency: 235.06 ms
-
-\- P95 latency: 366.52 ms
-
-\- P99 latency: 423.10 ms
-
-
-
-These are results from a short local benchmark, not a production capacity guarantee or proof of sustained support for 100,000 daily calls.
-
-
-
-\## Limitations and future work
-
-
-
-The current intent checks are deterministic pattern heuristics, not an LLM or a trained semantic classifier. They can miss paraphrases and may produce false positives. The audit logger's locking and idempotency guarantees apply within a single process; distributed deployments would need transactional persistent storage and a uniqueness constraint. Further work includes broader policy evaluation, multilingual testing, distributed audit storage, and sustained-load testing.
-
+See [SUBMISSION.md](SUBMISSION.md) for the technical report, architecture decisions, empirical results, limitations, and AI assistance audit log.
