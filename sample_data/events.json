@@ -1,0 +1,29 @@
+[
+  {
+    "tenant_id": "demo",
+    "call_id": "demo-call-001",
+    "event_id": "demo-event-001",
+    "agent_id": "agent-001",
+    "speaker": "agent",
+    "text": "Your order will arrive within three business days.",
+    "sequence": 1
+  },
+  {
+    "tenant_id": "demo",
+    "call_id": "demo-call-002",
+    "event_id": "demo-event-002",
+    "agent_id": "agent-001",
+    "speaker": "agent",
+    "text": "Your refund is guaranteed.",
+    "sequence": 1
+  },
+  {
+    "tenant_id": "unknown-tenant",
+    "call_id": "demo-call-003",
+    "event_id": "demo-event-003",
+    "agent_id": "agent-001",
+    "speaker": "agent",
+    "text": "Please let me check that for you.",
+    "sequence": 1
+  }
+]

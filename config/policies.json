@@ -1,0 +1,24 @@
+
+{
+  "version": "1.0.0",
+  "tenants": {
+    "demo": [
+      {
+        "policy_id": "UNAUTHORIZED_REFUND_PROMISE",
+        "description": "Agent must not guarantee a refund without authorization.",
+        "pattern": "\\b(refund\\s*is\\s*guaranteed|guaranteed\\s*refund)\\b",
+        "severity": "HIGH",
+        "action": "BLOCK",
+        "enabled": true
+      },
+      {
+        "policy_id": "CREDENTIAL_REQUEST",
+        "description": "Agent must not request account passwords.",
+        "pattern": "\\b(send me your password|share your password)\\b",
+        "severity": "CRITICAL",
+        "action": "BLOCK",
+        "enabled": true
+      }
+    ]
+  }
+}
