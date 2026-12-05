@@ -118,9 +118,12 @@ Deterministic rules provide explainability, repeatability, and low operational c
 
 
 
-AI assistance was used for implementation guidance, test design, debugging, and documentation. The developer reviewed and executed the resulting code and tests.
+## 8. AI Assistance Audit Log
 
+**Tools Used:** ChatGPT (OpenAI) for implementation guidance, debugging, adversarial test design, API and architecture review, Docker integration, and submission documentation.
 
+AI assistance was used to review policy enforcement logic, identify edge cases involving text normalization and policy violations, strengthen idempotency and concurrency testing, and improve reproducibility through Docker-based execution.
 
-One flawed AI suggestion involved parsing Docker resource values using only B, KB, MB, and GB units. Actual Docker output included MiB, GiB, and kB, causing resource parsing to fail. The developer identified the mismatch from command output and corrected the parser to support both SI and IEC units.
+One flawed AI-assisted suggestion involved the Docker resource-monitoring script. The initial unit parser handled byte, KB, MB, and GB formats but did not correctly account for Docker's SI and IEC representations, such as kB, MiB, and GiB. This could produce incorrect resource measurements. The mismatch was identified during validation, and the parser was corrected to support the relevant unit formats.
 
+AI-generated recommendations and changes were reviewed against the existing implementation. Regression tests, the sample-data demonstration, Docker execution, and quality checks were used to validate the final changes. The final implementation and reported benchmark results were verified locally.
