@@ -1,8 +1,18 @@
-\# VoiceGuard — Yubi Engineering Campus Challenge
+# Submission Header: Problem 4 – AI Voice Agent Safety & Invariant Verification
+
+Candidate Name: Vanjangi Meghana
+
+Institution & Roll Identifier: VIT-AP University | 23BCE7143
+
+GitHub Repository Link: https://github.com/Meghanaa21/VoiceGuard
+
+Target Commit Hash: 49d857ce22a67272766877d80d945da4bccdac8b
+
+# VoiceGuard — Yubi Engineering Campus Challenge
 
 
 
-\## 1. Problem Definition
+## 1. Problem Definition
 
 
 
@@ -10,7 +20,7 @@ Autonomous voice agents can produce unsafe or unauthorized statements during cus
 
 
 
-\## 2. Approach and Use Case
+## 2. Approach and Use Case
 
 
 
@@ -22,7 +32,7 @@ The included refund and credential policies are illustrative examples, not offic
 
 
 
-\## 3. User Interface
+## 3. User Interface
 
 
 
@@ -30,7 +40,7 @@ VoiceGuard exposes REST endpoints through FastAPI. Swagger UI at `/docs` provide
 
 
 
-\## 4. Architecture and Technical Approach
+## 4. Architecture and Technical Approach
 
 
 
@@ -38,15 +48,15 @@ The system uses modular Python components:
 
 
 
-\- FastAPI handles event verification requests.
+- FastAPI handles event verification requests.
 
-\- Pydantic schemas validate incoming events.
+- Pydantic schemas validate incoming events.
 
-\- A policy engine applies configured regex rules and deterministic intent-pattern checks.
+- A policy engine applies configured regex rules and deterministic intent-pattern checks.
 
-\- A severity-based decision layer selects the final action.
+- A severity-based decision layer selects the final action.
 
-\- An audit logger stores results in JSONL format.
+- An audit logger stores results in JSONL format.
 
 
 
@@ -54,7 +64,7 @@ SHA-256 fingerprints identify event content. Repeated events with identical cont
 
 
 
-\## 5. Invariants, Concurrency and Edge Conditions
+## 5. Invariants, Concurrency and Edge Conditions
 
 
 
@@ -66,11 +76,11 @@ A thread lock protects the in-process audit registry. Tests cover concurrent dup
 
 
 
-\## 6. Empirical Benchmarks
+## 6. Empirical Benchmarks
 
 
 
-The test suite recorded \*\*32 passing tests\*\* across policy, API, idempotency, concurrency, and adversarial cases.
+The test suite recorded **32 passing tests** across policy, API, idempotency, concurrency, and adversarial cases.
 
 
 
@@ -78,23 +88,25 @@ The latest local load test processed 3,000 requests at concurrency 100:
 
 
 
-\- Successful requests: 3,000
+- Successful requests: 3,000
 
-\- Failed requests: 0
+- Failed requests: 0
 
-\- Throughput: 374.29 requests/second
+- Throughput: 374.29 requests/second
 
-\- Average latency: 243.76 ms
+- Average latency: 243.76 ms
 
-\- P50 / P95 / P99 latency: 235.06 / 366.52 / 423.10 ms
+- P50 / P95 / P99 latency: 235.06 / 366.52 / 423.10 ms
 
 
 
 Four sampled high-load CPU observations averaged 109.47% container CPU; sampled memory averaged 38.05 MiB. These are limited local measurements, not sustained-load or production-capacity guarantees.
 
+**Benchmark Environment:** Windows 11 Home Single Language (Version 25H2, Build 26200.9711), Intel Core i5-1155G7 @ 2.50 GHz, 16 GB RAM (3200 MT/s), Intel Iris Xe Graphics, Python 3.11.9. The benchmark client targets the VoiceGuard API at localhost:8000, which was exposed by a Docker container.
 
+**Baseline Assumptions:** A short-duration load test of 3,000 HTTP requests using 100 concurrent worker threads. Results represent this local setup and are not production-capacity or sustained-load guarantees.
 
-\## 7. Trade-offs and Scalability
+## 7. Trade-offs and Scalability
 
 
 
@@ -102,7 +114,7 @@ Deterministic rules provide explainability, repeatability, and low operational c
 
 
 
-\## 8. AI Assistance Audit Log
+## 8. AI Assistance Audit Log
 
 
 
