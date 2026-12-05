@@ -6,7 +6,7 @@ Institution & Roll Identifier: VIT-AP University | 23BCE7143
 
 GitHub Repository Link: https://github.com/Meghanaa21/VoiceGuard
 
-Target Commit Hash: 49d857ce22a67272766877d80d945da4bccdac8b
+Target Commit Hash: a338264059ca9181d60453e67479cd21b9076bd7
 
 # VoiceGuard — Yubi Engineering Campus Challenge
 
